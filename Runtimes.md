@@ -1,4 +1,4 @@
-These are updated runtime files from the [original runtimes](https://github.com/kazetaos/kazeta/wiki/Runtimes). These versions have upgraded versions of the UMU Launcher, Steam runtime, and GE-Proton. This page will also contain runtimes that aren't currently available with vanilla Kazeta.
+These are updated runtime files from the [original runtimes](https://github.com/kazetaos/kazeta/wiki/Runtimes). These runtimes have upgraded versions of the UMU Launcher, Steam runtime, and GE-Proton. This page will also contain runtimes that aren't currently available with vanilla Kazeta.
 
 Backwards compatibility with vanilla Kazeta hasn't been tested, but these runtimes should likely still work.
 
@@ -16,16 +16,55 @@ Backwards compatibility with vanilla Kazeta hasn't been tested, but these runtim
 ## Making Your Own
 Kazeta runtime files (`.kzr`) are compressed Enhanced Read-Only File System (EROFS) images. By default the file extension for these images are `.erofs`, but in Kazeta/Kazeta+'s case, they are renamed to `.kzr`. These images can be mounted to your system, from which you can copy over the existing files to a new directory and update the files as necessary before packaging it back up. 
 
-You'll need to install `erofs-utils` on your system before you can mount or pack `.erofs` images. Check the [official documentation](https://erofs.docs.kernel.org/en/latest/install.html) for instructions on your specific distribution. Once that is installed, you can mount a `.kzr` with:
+You'll need to install `erofs-utils` on your system before you can mount or pack `.erofs` images. Check the [official documentation](https://erofs.docs.kernel.org/en/latest/install.html) for instructions on your specific distribution. Once that is installed, you can mount a `.kzr` runtime file with:
 
 ```
 mkdir ~/mnt
 sudo mount -o loop foo.kzr ~/mnt
 ```
 
-Copy the mounted files over to a new place on your system, such as `~/Desktop/dolphin-1.0-kzr-raw-contents`. You can then unmount the image with `sudo umount ~/mnt`.
+A mounted Windows/Linux `.kzr` image will have a file/folder structure that will look something like this:
 
-Upgrade or change components as necessary. When finished, you can package up the new folder as a `.kzr` runtime file with:
+```
+.kazeta/
+  share/
+    umu/
+      steamrt3/
+    run
+    umu-run
+.local/
+  share/
+    umu/ (link to .kazeta/share/umu/)
+```
+
+On the other hand, an emulator image might have a structure like this:
+
+```
+.config/
+  retroarch/
+    cores/
+      <name-of-a-specific-core>.so
+    (a bunch of other folders and config files)/
+.kazeta/
+  share/
+    licenses/
+    run
+RetroArch.AppImage
+```
+
+Copy the mounted files over to a new place on your system, such as `~/Desktop/foo-kzr-raw-contents/`. You can then unmount the image with `sudo umount ~/mnt`.
+
+Upgrade or change components as necessary. Modifying the Windows or Linux runtimes generally doesn't involve changing the `run` shell script in `.kazeta/share/`; you can just upgrade GE-Proton, UMU, and/or the Steam runtime and package the runtime back up. However, if you're making an emulator runtime file, you'll need to modify the execution path in the `run` script to point to whatever core you're working with. Cores can be downloaded directly from RetroArch. As an example, here's the `run` script for the Dolphin runtime:
+
+```
+#! /bin/bash
+
+bash -c "./RetroArch.AppImage --libretro .config/retroarch/cores/dolphin_libretro.so $(cat $1)"
+```
+
+The script above launches the RetroArch AppImage and specifies the core file to load.
+
+When finished, you can package up the new folder as a `.kzr` runtime file with:
 
 `mkfs.erofs -zlz4hc <name-of-your-runtime-file>.kzr <folder-you-wish-to-pack>/`
 
