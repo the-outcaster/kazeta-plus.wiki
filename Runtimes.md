@@ -12,3 +12,35 @@ Backwards compatibility with vanilla Kazeta hasn't been tested, but these runtim
 - [Dolphin 1.0](https://github.com/the-outcaster/kazeta-plus/releases/download/runtimes/dolphin-1.0.kzr)
   - RetroArch [1.21.0](https://github.com/libretro/RetroArch/releases/tag/v1.21.0)
   - Dolphin 1.2.0
+
+## Making Your Own
+Kazeta runtime files (`.kzr`) are compressed Enhanced Read-Only File System (EROFS) images. By default the file extension for these images are `.erofs`, but in Kazeta/Kazeta+'s case, they are renamed to `.kzr`. These images can be mounted to your system, from which you can copy over the existing files to a new directory and update the files as necessary before packaging it back up. 
+
+You'll need to install `erofs-utils` on your system before you can mount or pack `.erofs` images. Check the [official documentation](https://erofs.docs.kernel.org/en/latest/install.html) for instructions on your specific distribution. Once that is installed, you can mount a `.kzr` with:
+
+```
+mkdir ~/mnt
+sudo mount -o loop foo.kzr ~/mnt
+```
+
+Copy the mounted files over to a new place on your system, such as `~/Desktop/dolphin-1.0-kzr-raw-contents`. You can then unmount the image with `sudo umount ~/mnt`.
+
+Upgrade or change components as necessary. When finished, you can package up the new folder as a `.kzr` runtime file with:
+
+`mkfs.erofs -zlz4hc <name-of-your-runtime-file>.kzr <folder-you-wish-to-pack>/`
+
+An example of creating a Dolphin runtime file would look something like this:
+
+`mkfs.erofs -zlz4hc dolphin-1.0.kzr dolphin-1.0-kzr-raw-contents/`
+
+See the [EROFS documentation](https://erofs.docs.kernel.org/en/latest/mkfs.html) for more building and mounting options.
+
+Once the `.kzr` has been packed, simply copy it over to your removable media, and point the cart's `.kzi` file to the new runtime file. An example of *Soul Calibur II* might look something like this:
+
+```
+Name=Soul Calibur II
+Id=soul-calibur-ii
+Exec=soul_calibur_ii/soul_calibur_ii.rvz
+Icon=soul_calibur_ii/icon.png
+Runtime=dolphin
+```
