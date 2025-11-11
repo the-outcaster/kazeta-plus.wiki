@@ -2,7 +2,7 @@
 - it's experimental
 - you may have on or off success launching a disc when turning the console on; sometimes it will try to run the disc, other times it will load the BIOS (likely this is a timing issue)
 - loading times are painfully slow when using the Linux or Windows runtimes on the disc; they can take an average of about two minutes to load Linux games, and about seven minutes with Windows games. See the [issue tracker](https://github.com/kazetaos/kazeta/issues/4) on the vanilla Kazeta repo for more info
-  - to compensate, you can place the Linux and Windows runtime files in `/usr/share/kazeta/runtimes/` on Kazeta+'s internal drive. This will significantly decrease loading times, while also saving space on your disc. You might do something like this to copy a runtime from your SD card to your internal SSD: `cp /run/media/<name-of-your-removable-media>/linux-1.1.kzr ~ && sudo mv linux-1.1.kzr /usr/share/kazeta/runtimes/`
+  - to compensate, you can place the Linux and Windows runtime files in `/usr/share/kazeta/runtimes/` on Kazeta+'s internal drive. This will significantly decrease loading times, while also saving space on your disc. You might do something like this to copy a runtime from your SD card to your internal SSD: `cp /run/media/<name-of-your-removable-media>/linux-1.1.kzr ~ && sudo mv ~/linux-1.1.kzr /usr/share/kazeta/runtimes/`
   - games that don't use a runtime, or use an emulator runtime, are fairly quick by themselves, so copying the runtime files over to the internal drive generally isn't necessary
 - multi-cart discs work! See the [multi-cart page](https://github.com/the-outcaster/kazeta-plus/wiki/Multi%E2%80%90Cart-Logic) for more info on getting a multi-cart setup to work
 
