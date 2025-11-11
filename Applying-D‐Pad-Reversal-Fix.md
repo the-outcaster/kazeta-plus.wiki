@@ -11,4 +11,4 @@ If you're using a Steam Deck and you want the brightness control via the back pa
 
 Please note **this will only apply to the first connected gamepad.** If you want to apply it to another gamepad connected to your device, you will need to change `CompositeDevice0` to `CompositeDevice1`, etc.
 
-To easily apply this fix to your cartridges, you can use the new [1.6 update](https://github.com/the-outcaster/kzi-cartridge-generator/releases/tag/1.6) of the KZI Cartridge Generator app.
+To easily apply this fix to your cartridges, you can use the [KZI Cartridge Generator](https://github.com/the-outcaster/kzi-cartridge-generator) app.
