@@ -19,3 +19,5 @@ Icon=spaghetti-kart/icon.png
 Runtime=none
 SetAsDefaultGame=true
 ```
+
+To make your cartridge generating life a bit easier, you can use [KZI Cartridge Generator](https://github.com/the-outcaster/kzi-cartridge-generator).
