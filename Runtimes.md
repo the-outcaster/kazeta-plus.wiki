@@ -13,6 +13,14 @@ Backwards compatibility with vanilla Kazeta hasn't been tested, but these runtim
   - RetroArch [1.21.0](https://github.com/libretro/RetroArch/releases/tag/v1.21.0)
   - Dolphin 1.2.0
 
+## Unofficial Runtimes
+These haven't been tested by me and have been provided courtesy of Discord user **Loratadine Niacin**. Use at your own risk.
+
+- [PC Engine 1.0](https://github.com/the-outcaster/kazeta-plus/releases/download/runtimes/pcengine-1.0.kzr.zip)
+- [PlayStation 1 1.01](https://github.com/the-outcaster/kazeta-plus/releases/download/runtimes/playstation-1.01.kzr.zip)
+- [Sega Saturn 1.0](https://github.com/the-outcaster/kazeta-plus/releases/download/runtimes/saturn-1.0.kzr.zip)
+- [Sega CD 1.0](https://github.com/the-outcaster/kazeta-plus/releases/download/runtimes/segacd-1.0.kzr.zip)
+
 ## Making Your Own
 Kazeta runtime files (`.kzr`) are compressed Enhanced Read-Only File System (EROFS) images. By default the file extension for these images are `.erofs`, but in Kazeta/Kazeta+'s case, they are renamed to `.kzr`. These images can be mounted to your system, from which you can copy over the existing files to a new directory and update the files as necessary before packaging it back up. 
 
