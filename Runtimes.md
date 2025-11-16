@@ -21,6 +21,21 @@ These haven't been tested by me and have been provided courtesy of Discord user 
 - [Sega Saturn 1.0](https://github.com/the-outcaster/kazeta-plus/releases/download/runtimes/saturn-1.0.zip)
 - [Sega CD 1.0](https://github.com/the-outcaster/kazeta-plus/releases/download/runtimes/segacd-1.0.zip)
 
+## Runtime Downloader
+As of Kazeta+ 1.41, users can download runtimes through the BIOS in the Extras menu. This will save runtimes in `/usr/share/kazeta/runtimes/` on the internal drive.
+
+Saving runtime files to the internal drive as opposed to the external media has a three-fold benefit:
+1. Much faster Linux/Windows game loading times on CD/DVD. Load times aren't significantly faster on SD cards.
+2. Save space on your optical disc/removable media.
+3. You can make use of updated runtimes when you're using optical media, as opposed to being stuck with the runtime on the ISO that you burned onto the disc.
+
+Once you've downloaded a runtime, you don't have to put it on your external media; all you have to do is just put your games(s) and the associated `.kzi` files with them.
+
+Loading runtime priority is as follows:
+1. `/usr/share/kazeta/runtimes/`
+2. If the runtime isn't there, Kazeta+ will fall back to the runtime on the external media, if it's there.
+3. If the runtime doesn't exist in either location, Kazeta+ will use `/usr/share/kazeta/runtimes/none.kzr`
+
 ## Making Your Own
 Kazeta runtime files (`.kzr`) are compressed Enhanced Read-Only File System (EROFS) images. By default the file extension for these images are `.erofs`, but in Kazeta/Kazeta+'s case, they are renamed to `.kzr`. These images can be mounted to your system, from which you can copy over the existing files to a new directory and update the files as necessary before packaging it back up. 
 
