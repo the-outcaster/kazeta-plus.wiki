@@ -25,8 +25,8 @@ The `theme.toml` configuration file defines the following:
   - BottomLeft
   - BottomRight
 - the font color:
-  - black
   - white
+  - black
   - pink
   - red
   - orange
@@ -41,31 +41,39 @@ The `theme.toml` configuration file defines the following:
   - normal
   - fast
 - color gradient shift speed for the background (same choices as background scroll speed)
+- cursor style: BOX or TEXT
+- cursor blink speed: the cursor animation fading in/out
+- cursor transition speed: how slow or how fast the cursor moves when navigating between options in the BIOS
 - the background music track, as an .OGG or .WAV file
 - the logo, as a PNG
 - the background, as a PNG
 - the font, as a TTF
-- the sound effect pack folder, which contains a series of .wav files
+- the sound effect pack folder, which contains a series of `.wav` files
 
-As an example, the `theme.toml` file for the Star Fox 64 theme is as follows:
+As an example, the `theme.toml` file for the PS2 theme is as follows:
 ```
 author = "Linux Gaming Central"
 description = ""
 menu_position = "Center"
-font_color = "BLUE"
-cursor_color = "WHITE"
+font_color = "WHITE"
+cursor_color = "BLUE"
+cursor_style = "TEXT"
+cursor_blink_speed = "OFF"
+cursor_transition_speed = "OFF"
 background_scroll_speed = "OFF"
 color_shift_speed = "OFF"
-bgm_track = "star-fox-64_bgm.ogg"
+bgm_track = "None"
 logo_selection = "None"
-background_selection = "star-fox-64_background.png"
-font_selection = "star-fox-64_font.ttf"
-sfx_pack = "star-fox-64_sfx"
+background_selection = "ps2_background.png"
+font_selection = "ps2_font.ttf"
+sfx_pack = "ps2_sfx"
+
 ```
 
 Some notes when making your own theme:
 - just about every field is optional
 - I recommend to *not* ship a logo, as it can get cluttered by various elements in the BIOS UI
+- I recommend using a low-res background, to make it look more pixelated and retro-y
 - BGM can either be a `.ogg` or `.wav` file, but I recommend using OGG to reduce the file size
 - background and logo need to be PNG. No other file types are supported. The Kazeta+ Theme Creator will try to convert the images as necessary if they're not PNG
 - font needs to be TrueType (TTF). OTF is not supported. You can use an app like [FontForge](https://fontforge.org/en-US/) to convert font files
@@ -74,7 +82,7 @@ Some notes when making your own theme:
   - `move.wav` -- when moving from one option to another
   - `reject.wav` -- when pressing the A button on gray text, when selecting the left or right arrow buttons in the DATA menu when there's only a single screen for saves, or when trying to delete a theme/runtime that doesn't exist
   - `select.wav` -- when entering a menu or switching between pages
-  - a useful resource to get sound effects is [The Sounds Resource](https://sounds.spriters-resource.com/)
+- a useful resource to get sound effects is [The Sounds Resource](https://sounds.spriters-resource.com/)
 
 From there, you can switch to your new theme in the Settings menu.
 
