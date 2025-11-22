@@ -2,6 +2,7 @@ These are updated runtime files from the [original runtimes](https://github.com/
 
 Backwards compatibility with vanilla Kazeta hasn't been tested, but these runtimes should likely still work.
 
+## Linux/Windows
 - [Linux 1.1](https://github.com/the-outcaster/kazeta-plus/releases/download/runtimes/linux-1.1.kzr)
   - UMU-Launcher [1.2.9](https://github.com/Open-Wine-Components/umu-launcher/releases/tag/1.2.9)
   - Steam runtime sniper [3.0.20251110.180943](https://gitlab.steamos.cloud/steamrt/steamrt/-/wikis/Sniper-release-notes#steam-linux-runtime-30-sniper-depot-3020251110180943-steampipe-build-id-20785795)
@@ -9,9 +10,30 @@ Backwards compatibility with vanilla Kazeta hasn't been tested, but these runtim
   - UMU-Launcher [1.2.9](https://github.com/Open-Wine-Components/umu-launcher/releases/tag/1.2.9)
   - Steam runtime sniper [3.0.20251110.180943](https://gitlab.steamos.cloud/steamrt/steamrt/-/wikis/Sniper-release-notes#steam-linux-runtime-30-sniper-depot-3020251110180943-steampipe-build-id-20785795)
   - [GE-Proton10-25](https://github.com/GloriousEggroll/proton-ge-custom/releases/tag/GE-Proton10-25)
+- [Windows 1.2 (Experimental)](https://github.com/the-outcaster/kazeta-plus/releases/download/runtimes/windows-1.2-experimental.kzr)
+  - UMU-Launcher [1.2.9](https://github.com/Open-Wine-Components/umu-launcher/releases/tag/1.2.9)
+  - Steam runtime sniper [3.0.20251110.180943](https://gitlab.steamos.cloud/steamrt/steamrt/-/wikis/Sniper-release-notes#steam-linux-runtime-30-sniper-depot-3020251110180943-steampipe-build-id-20785795)
+  - [GE-Proton10-25](https://github.com/GloriousEggroll/proton-ge-custom/releases/tag/GE-Proton10-25)
+  - includes .NET 6.0.36 desktop runtime (needed for Link's Awakening DX HD to work)
+  - note that this is an experimental release and should only be used for games that need the aforementioned .NET desktop runtime
+
+## Emulators
 - [Dolphin 1.0](https://github.com/the-outcaster/kazeta-plus/releases/download/runtimes/dolphin-1.0.kzr)
   - RetroArch [1.21.0](https://github.com/libretro/RetroArch/releases/tag/v1.21.0)
   - Dolphin 1.2.0
+
+## Changelog
+- Added third-party runtimes:
+  - PC Engine
+  - PlayStation 1
+  - Sega Saturn
+  - Sega CD
+
+- **11/12/2025:** updated all emulator runtimes to include GPLv2 license.
+
+- **11/14/2025:** updated Linux and Windows runtimes with Steam runtime [3.0.20251110.180943](https://gitlab.steamos.cloud/steamrt/steamrt/-/wikis/Sniper-release-notes#steam-linux-runtime-30-sniper-depot-3020251110180943-steampipe-build-id-20785795).
+
+- **11/22/2025:** added experimental Windows 1.2 runtime file that includes the .NET 6 desktop runtime (needed for Link's Awakening HD DX). Note that `PROTON_VERB` now defaults to `waitforexitandrun` as opposed to `runinprefix`. See the [UMU-Launcher FAQ](https://github.com/Open-Wine-Components/umu-launcher/wiki/Frequently-asked-questions-(FAQ)) for more details.
 
 ## Unofficial Runtimes
 These haven't been tested by me and have been provided courtesy of Discord user **Loratadine Niacin**. Use at your own risk.
