@@ -15,6 +15,7 @@ Backwards compatibility with vanilla Kazeta hasn't been tested, but these runtim
   - Steam runtime sniper [3.0.20251110.180943](https://gitlab.steamos.cloud/steamrt/steamrt/-/wikis/Sniper-release-notes#steam-linux-runtime-30-sniper-depot-3020251110180943-steampipe-build-id-20785795)
   - [GE-Proton10-25](https://github.com/GloriousEggroll/proton-ge-custom/releases/tag/GE-Proton10-25)
   - includes .NET 6.0.36 desktop runtime (needed for Link's Awakening DX HD to work)
+  - `PROTONVERB` is now set to `waitforexitandrun` as opposed to `runinprefix`. This should help some Windows games that don't run with Windows 1.0/1.1, such as *BioShock Remastered* and *Sonic Adventure 2*
   - note that this is an experimental release and should only be used for games that need the aforementioned .NET desktop runtime
 
 ## Emulators
