@@ -8,7 +8,7 @@ Essentially, a theme is stored in `~/.local/share/kazeta-plus/themes/` and has t
     move.wav
     reject.wav
     select.wav
-  background.png
+  background.png (or .mp4)
   logo.png
   bgm.ogg
   font.ttf
@@ -46,7 +46,7 @@ The `theme.toml` configuration file defines the following:
 - cursor transition speed: how slow or how fast the cursor moves when navigating between options in the BIOS
 - the background music track, as an .OGG or .WAV file
 - the logo, as a PNG
-- the background, as a PNG
+- the background, as a PNG or MP4
 - the font, as a TTF
 - the sound effect pack folder, which contains a series of `.wav` files
 
@@ -75,7 +75,8 @@ Some notes when making your own theme:
 - I recommend to *not* ship a logo, as it can get cluttered by various elements in the BIOS UI
 - I recommend using a low-res background, to make it look more pixelated and retro-y
 - BGM can either be a `.ogg` or `.wav` file, but I recommend using OGG to reduce the file size
-- background and logo need to be PNG. No other file types are supported. The Kazeta+ Theme Creator will try to convert the images as necessary if they're not PNG
+- logo needs to be PNG. No other file types are supported. The Kazeta+ Theme Creator will try to convert the image as necessary if it's not PNG
+- background can be either PNG if you want a static background image, or an MP4 if you want a motion-picture background
 - font needs to be TrueType (TTF). OTF is not supported. You can use an app like [FontForge](https://fontforge.org/en-US/) to convert font files
 - using your own sound effects for the BIOS needs to be in `.wav` format and put in a folder in your theme structure:
   - `back.wav` -- when going to a previous menu
