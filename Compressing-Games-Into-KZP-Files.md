@@ -1,4 +1,4 @@
-As of Kazeta+ version 1.43, users can now compress their games into `.kzp` EROFS images. This saves a tiny bit of space (about 10-15%, depending on the game and what engine it's using), and simplifies the process of sending files to and from your computer. It *may* also help with loading times, but I haven't tested this enough to confirm this.
+As of Kazeta+ version 1.43, users can now compress their games into `.kzp` EROFS images. This saves a tiny bit of space (about 10-15%, depending on the game and what engine it's using), and simplifies the process of sending files to and from your computer. Compressing games, at least based on my testings so far, doesn't make much of a difference as far as loading times are concerned.
 
 Creating and mounting `.kzp` files can be done the easy way with [KZI Cartridge Generator](https://github.com/the-outcaster/kzi-cartridge-generator).
 
@@ -41,6 +41,25 @@ Using the above game as reference, here are the file sizes of it using different
 - `deflate`: 2.5 GB
 - `libdeflate`: 2.5 GB
 - `zstd`: 2.6 GB
+
+## Loading Times
+I've compared loading times with Sonic Adventure 2 with the Windows 1.2 runtime stored on the SD card (compressed with `lz4hc`):
+- uncompressed: ~21 seconds
+- `lz4`: ~53 seconds
+- `lz4hc`: ~20 seconds
+- `lzma`: ~21 seconds
+- `deflate`: ~35 seconds
+- `libdeflate`: ~20 seconds
+- `zstd`: ~20 seconds
+
+Conversely, loading SA2 as a `lzma` image with different Windows 1.2 runtime compression algorithms:
+- uncompressed: ~28 seconds
+- `lz4`: ~22 seconds
+- `lz4hc`: ~19.5 seconds
+- `lzma`: ~30 seconds
+- `deflate`: ~21 seconds
+- `libdeflate`: ~20 seconds
+- `zstd`: ~21 seconds
 
 ## Notes
 - the `lzma` compression algorithm will save the most space, but it is also the most time-consuming to create
