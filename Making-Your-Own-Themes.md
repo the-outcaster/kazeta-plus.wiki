@@ -1,4 +1,4 @@
-A tool exists to make your theme creation life easier: the [Kazeta+ Theme Creator](https://github.com/the-outcaster/kazeta-plus-theme-creator).
+A tool exists to make your theme creation life easier: the [KZI Cartridge Generator](https://github.com/the-outcaster/kzi-cartridge-generator).
 
 Essentially, a theme is stored in `~/.local/share/kazeta-plus/themes/` and has the following structure:
 ```
