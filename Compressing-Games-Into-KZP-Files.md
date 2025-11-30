@@ -70,6 +70,16 @@ Running the same tests as above, except the runtime is stored on the internal dr
 - `libdeflate`: ~21 seconds
 - `zstd`: ~20.5 seconds
 
+It's clear an uncompressed runtime stored on the internal drive results in the fastest load times. As such, here are the results of testing SA2 with different compression algorithms:
+- raw game data (uncompressed): ~24 seconds
+- uncompressed EROFS: ~14.5 seconds
+- `lz4`: ~24 seconds
+- `lz4hc`: ~24.5 seconds
+- `lzma`: ~57 seconds
+- `deflate`: ~24.5 seconds
+- `libdeflate`: ~37 seconds
+- `zstd`: ~25 seconds
+
 ## Notes
 - the `lzma` compression algorithm will save the most space, but it is also the most time-consuming to create
   - this method will look for *every* nook and cranny in the files to save space, but will take a long, *long* time to compress (due to `dedupe` [only supporting a single core](https://github.com/erofs/erofs-utils/issues/25) at the moment): `mkfs.erofs -zlzma,109 -C1048576 -Eztailpacking,fragments,dedupe <name-of-your-kzp>.kzp <folder-to-pack>`
