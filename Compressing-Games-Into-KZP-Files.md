@@ -24,7 +24,7 @@ For example, to compress *Dudelings* with `lz4hc`:
 After the game folder has been compressed, simply copy the `.kzp` file over to your removable media and run it. Be sure to include the runtime separately, either on the internal drive, or along with the SD card/USB drive.
 
 ## Comparison of Compression Algorithms
-Using the above game as reference, here are the file sizes of it using different compression techniques, with the default compression level:
+Using the above game as reference (Godot engine), here are the file sizes of it using different compression techniques, with the default compression level:
 - uncompressed: 239 MB
 - `lz4`: 214.3 MB
 - `lz4hc`: 210.2 MB
@@ -41,6 +41,15 @@ Using the above game as reference, here are the file sizes of it using different
 - `deflate`: 2.5 GB
 - `libdeflate`: 2.5 GB
 - `zstd`: 2.6 GB
+
+**Boomerang Fu (Unity):**
+- uncompressed: 664.9 MB
+- `lz4`: 214.9 MB
+- `lz4hc`: 193.1 MB
+- `lzma`: 140.6 MB
+- `deflate`: 193.3 MB
+- `libdeflate`: 170.4 MB
+- `zstd`: 187.2 MB
 
 ## Loading Times
 I've compared loading times with Sonic Adventure 2 with the Windows 1.2 runtime stored on the SD card (compressed with `lz4hc`):
@@ -87,6 +96,7 @@ It's clear an uncompressed runtime stored on the internal drive results in the f
 - `zstd` is a newer algorithm and may not be supported on distros with older versions of `erofs-utils`
 - I haven't noticed a significant difference in file sizes when using level 1 compression vs. level 12; it may be best to just leave this at the default level (9)
 - some games will *barely* save any space after they're compressed. For example, most Unreal Engine games already use compressed `.PAK` files for the game data. Compressing these games would be effectively useless if you were looking to save space
+- on the other hand, other games (particularly with the Unity engine) will save *a lot* of space after they're compressed, such as Boomerang Fu, listed above
 - if you're compressing a large game (say, 10+ GB), I recommend only using a single processor when compressing, to avoid your computer's RAM from being eaten up
   - to do so, add `taskset -c 0` before compressing, i.e. `taskset -c 0 mkfs.erofs -z<compression-method> <name-of-kzp>.kzp <name-of-folder-to-pack>`
   - this method takes longer, but at least your computer's resources won't be clogged up
