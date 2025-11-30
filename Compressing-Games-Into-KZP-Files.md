@@ -61,6 +61,15 @@ Conversely, loading SA2 as a `lzma` image with different Windows 1.2 runtime com
 - `libdeflate`: ~20 seconds
 - `zstd`: ~21 seconds
 
+Running the same tests as above, except the runtime is stored on the internal drive as opposed to the SD card:
+- uncompressed: ~15 seconds
+- `lz4`: ~17.5 seconds
+- `lz4hc`: ~20 seconds
+- `lzma`: ~27 seconds
+- `deflate`: ~20 seconds
+- `libdeflate`: ~21 seconds
+- `zstd`: ~20.5 seconds
+
 ## Notes
 - the `lzma` compression algorithm will save the most space, but it is also the most time-consuming to create
   - this method will look for *every* nook and cranny in the files to save space, but will take a long, *long* time to compress (due to `dedupe` [only supporting a single core](https://github.com/erofs/erofs-utils/issues/25) at the moment): `mkfs.erofs -zlzma,109 -C1048576 -Eztailpacking,fragments,dedupe <name-of-your-kzp>.kzp <folder-to-pack>`
