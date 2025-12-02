@@ -5,6 +5,7 @@
   - to compensate, you can place the Linux and Windows runtime files in `/usr/share/kazeta/runtimes/` on Kazeta+'s internal drive. This will significantly decrease loading times, while also saving space on your disc. You might do something like this to copy a runtime from your SD card to your internal SSD: `cp /run/media/<name-of-your-removable-media>/linux-1.1.kzr ~ && sudo mv ~/linux-1.1.kzr /usr/share/kazeta/runtimes/`
   - games that don't use a runtime, or use an emulator runtime, are fairly quick by themselves, so copying the runtime files over to the internal drive generally isn't necessary
 - multi-cart discs work! See the [multi-cart page](https://github.com/the-outcaster/kazeta-plus/wiki/Multi%E2%80%90Cart-Logic) for more info on getting a multi-cart setup to work
+- you can use [KZI Cartridge Generator](https://github.com/the-outcaster/kzi-cartridge-generator) to create and burn game and audio CDs/DVDs
 
 ## Making a Disc-Based Cart
 
@@ -54,6 +55,6 @@ none.kzr
 You can then use a tool like Ark to preview the ISO and verify that the file and folder structure looks the way you want it to.
 
 ### 4. Burn the ISO and Test
-Once everything looks good, you can use a ISO burner of your choice to burn the ISO onto a blank CD/DVD. An example would be [Brasero](https://wiki.gnome.org/Apps/Brasero/).
+Once everything looks good, you can use a ISO burner of your choice to burn the ISO onto a blank CD/DVD. A few examples would be [Brasero](https://wiki.gnome.org/Apps/Brasero/) or [KZI Cartridge Generator](https://github.com/the-outcaster/kzi-cartridge-generator).
 
 Connect your disc drive to your Kazeta+ console, put the disc into the disc drive, and hopefully the game should run!
