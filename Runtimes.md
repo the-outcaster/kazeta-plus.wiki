@@ -1,6 +1,6 @@
 These are updated runtime files from the [original runtimes](https://github.com/kazetaos/kazeta/wiki/Runtimes). They have upgraded versions of the UMU Launcher, Steam runtime, and GE-Proton. This page will also contain runtimes that aren't currently available with vanilla Kazeta.
 
-Backwards compatibility with vanilla Kazeta hasn't been tested, but these runtimes should likely still work.
+These runtimes should be backward-compatible with vanilla Kazeta.
 
 ## Linux/Windows
 - [Linux 1.1](https://github.com/the-outcaster/kazeta-plus/releases/download/runtimes/linux-1.1.kzr)
