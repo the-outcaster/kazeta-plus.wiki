@@ -24,7 +24,9 @@ For example, to compress *Dudelings* with `lz4hc`:
 After the game folder has been compressed, simply copy the `.kzp` file over to your removable media and run it. Be sure to include the runtime separately, either on the internal drive, or along with the SD card/USB drive.
 
 ## Comparison of Compression Algorithms
-Using the above game as reference (Godot engine), here are the file sizes of it using different compression techniques, with the default compression level:
+Here are the file sizes of various games using different compression techniques, with the default compression level.
+
+### Dudelings (Godot)
 - uncompressed: 239 MB
 - `lz4`: 214.3 MB
 - `lz4hc`: 210.2 MB
@@ -33,7 +35,7 @@ Using the above game as reference (Godot engine), here are the file sizes of it 
 - `libdeflate`: 202.1 MB
 - `zstd`: 202.1 MB
 
-**Sonic Adventure 2:**
+### Sonic Adventure 2
 - uncompressed: 3.1 GB
 - `lz4`: 2.7 GB
 - `lz4hc`: 2.6 GB
@@ -42,7 +44,7 @@ Using the above game as reference (Godot engine), here are the file sizes of it 
 - `libdeflate`: 2.5 GB
 - `zstd`: 2.6 GB
 
-**Boomerang Fu (Unity):**
+### Boomerang Fu (Unity)
 - uncompressed: 664.9 MB
 - `lz4`: 214.9 MB
 - `lz4hc`: 193.1 MB
@@ -52,7 +54,8 @@ Using the above game as reference (Godot engine), here are the file sizes of it 
 - `zstd`: 187.2 MB
 
 ## Loading Times
-I've compared loading times with Sonic Adventure 2 with the Windows 1.2 runtime stored on the SD card (compressed with `lz4hc`):
+### SD Card
+I've compared loading times with *Sonic Adventure 2* with the Windows 1.2 runtime stored on the SD card (compressed with `lz4hc`):
 - uncompressed: ~21 seconds
 - `lz4`: ~53 seconds
 - `lz4hc`: ~20 seconds
@@ -88,6 +91,16 @@ It's clear an uncompressed runtime stored on the internal drive results in the f
 - `deflate`: ~24.5 seconds
 - `libdeflate`: ~37 seconds
 - `zstd`: ~25 seconds
+
+### CD/DVD
+I tested a multi-cart *Boomerang Fu* disc with multiple compression algorithms stored on it. The following are the results of the loading times, using an uncompressed Windows 1.1 runtime file stored on the internal drive:
+- uncompressed: ~1 minute and 10 seconds
+- `lz4`: ~50 seconds
+- `lz4hc`: ~49 seconds
+- `lzma`: ~44 seconds
+- `deflate`: ~49 seconds
+- `libdeflate`: ~54 seconds
+- `zstd`: ~52 seconds
 
 ## Notes
 - the `lzma` compression algorithm will save the most space, but it is also the most time-consuming to create
