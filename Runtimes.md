@@ -4,24 +4,35 @@ These runtimes should be backward-compatible with vanilla Kazeta.
 
 ## Linux/Windows
 - [Linux 1.1](https://github.com/the-outcaster/kazeta-plus/releases/download/runtimes/linux-1.1.kzr)
-  - UMU-Launcher [1.2.9](https://github.com/Open-Wine-Components/umu-launcher/releases/tag/1.2.9)
-  - Steam runtime sniper [3.0.20251110.180943](https://gitlab.steamos.cloud/steamrt/steamrt/-/wikis/Sniper-release-notes#steam-linux-runtime-30-sniper-depot-3020251110180943-steampipe-build-id-20785795)
+  - UMU-Launcher [1.3.0](https://github.com/Open-Wine-Components/umu-launcher/releases/tag/1.3.0)
+  - Steam runtime sniper [3.0.20260218.209091](https://gitlab.steamos.cloud/steamrt/steamrt/-/wikis/Sniper-release-notes#steam-linux-runtime-30-sniper-depot-3020260218209091-steampipe-build-id--22023831)
 - [Windows 1.1](https://github.com/the-outcaster/kazeta-plus/releases/download/runtimes/windows-1.1.kzr)
-  - UMU-Launcher [1.2.9](https://github.com/Open-Wine-Components/umu-launcher/releases/tag/1.2.9)
-  - Steam runtime sniper [3.0.20251110.180943](https://gitlab.steamos.cloud/steamrt/steamrt/-/wikis/Sniper-release-notes#steam-linux-runtime-30-sniper-depot-3020251110180943-steampipe-build-id-20785795)
-  - [GE-Proton10-25](https://github.com/GloriousEggroll/proton-ge-custom/releases/tag/GE-Proton10-25)
+  - UMU-Launcher [1.3.0](https://github.com/Open-Wine-Components/umu-launcher/releases/tag/1.3.0)
+  - Steam runtime sniper [3.0.20260218.209091](https://gitlab.steamos.cloud/steamrt/steamrt/-/wikis/Sniper-release-notes#steam-linux-runtime-30-sniper-depot-3020260218209091-steampipe-build-id--22023831)
+  - [GE-Proton10-32](https://github.com/GloriousEggroll/proton-ge-custom/releases/tag/GE-Proton10-32)
 - [Windows 1.2 (Experimental)](https://github.com/the-outcaster/kazeta-plus/releases/download/runtimes/windows-1.2-experimental.kzr)
-  - UMU-Launcher [1.2.9](https://github.com/Open-Wine-Components/umu-launcher/releases/tag/1.2.9)
-  - Steam runtime sniper [3.0.20251110.180943](https://gitlab.steamos.cloud/steamrt/steamrt/-/wikis/Sniper-release-notes#steam-linux-runtime-30-sniper-depot-3020251110180943-steampipe-build-id-20785795)
-  - [GE-Proton10-25](https://github.com/GloriousEggroll/proton-ge-custom/releases/tag/GE-Proton10-25)
+  - UMU-Launcher [1.3.0](https://github.com/Open-Wine-Components/umu-launcher/releases/tag/1.3.0)
+  - Steam runtime sniper [3.0.20260218.209091](https://gitlab.steamos.cloud/steamrt/steamrt/-/wikis/Sniper-release-notes#steam-linux-runtime-30-sniper-depot-3020260218209091-steampipe-build-id--22023831)
+  - [GE-Proton10-32](https://github.com/GloriousEggroll/proton-ge-custom/releases/tag/GE-Proton10-32)
   - includes .NET 6.0.36 desktop runtime (needed for Link's Awakening DX HD to work)
   - `PROTONVERB` is now set to `waitforexitandrun` as opposed to `runinprefix`. This should help some Windows games that don't run with Windows 1.0/1.1, such as *BioShock Remastered* and *Sonic Adventure 2*
-  - note that this is an experimental release and should only be used for games that need the aforementioned .NET desktop runtime
+  - note that this is an experimental release and should only be used for games that need the aforementioned .NET desktop runtime or the `waitforexitandrun` Proton verb
 
 ## Emulators
 - [Dolphin 1.0](https://github.com/the-outcaster/kazeta-plus/releases/download/runtimes/dolphin-1.0.kzr)
   - RetroArch [1.21.0](https://github.com/libretro/RetroArch/releases/tag/v1.21.0)
   - Dolphin 1.2.0
+- [Dreamcast 1.0](https://github.com/the-outcaster/kazeta-plus/releases/download/runtimes/dreamcast-1.0.kzr)
+  - RetroArch [1.22.2](https://github.com/libretro/RetroArch/releases/tag/v1.22.2)
+  - Flycast 1.0
+
+## Unofficial Runtimes
+These haven't been tested by me and have been provided courtesy of Discord user **Loratadine Niacin**. Use at your own risk.
+
+- [PC Engine 1.0](https://github.com/the-outcaster/kazeta-plus/releases/download/runtimes/pcengine-1.0.zip)
+- [PlayStation 1 1.01](https://github.com/the-outcaster/kazeta-plus/releases/download/runtimes/playstation-1.01.zip)
+- [Sega Saturn 1.0](https://github.com/the-outcaster/kazeta-plus/releases/download/runtimes/saturn-1.0.zip)
+- [Sega CD 1.0](https://github.com/the-outcaster/kazeta-plus/releases/download/runtimes/segacd-1.0.zip)
 
 ## Changelog
 - Added third-party runtimes:
@@ -36,13 +47,13 @@ These runtimes should be backward-compatible with vanilla Kazeta.
 
 - **11/22/2025:** added experimental Windows 1.2 runtime file that includes the .NET 6 desktop runtime (needed for Link's Awakening HD DX). Note that `PROTON_VERB` now defaults to `waitforexitandrun` as opposed to `runinprefix`. See the [UMU-Launcher FAQ](https://github.com/Open-Wine-Components/umu-launcher/wiki/Frequently-asked-questions-(FAQ)) for more details.
 
-## Unofficial Runtimes
-These haven't been tested by me and have been provided courtesy of Discord user **Loratadine Niacin**. Use at your own risk.
-
-- [PC Engine 1.0](https://github.com/the-outcaster/kazeta-plus/releases/download/runtimes/pcengine-1.0.zip)
-- [PlayStation 1 1.01](https://github.com/the-outcaster/kazeta-plus/releases/download/runtimes/playstation-1.01.zip)
-- [Sega Saturn 1.0](https://github.com/the-outcaster/kazeta-plus/releases/download/runtimes/saturn-1.0.zip)
-- [Sega CD 1.0](https://github.com/the-outcaster/kazeta-plus/releases/download/runtimes/segacd-1.0.zip)
+- **2/28/2026:**
+  - added Dreamcast runtime (Flycast)
+  - updated Linux and Windows runtimes:
+    - UMU-Launcher 1.2.9 to [1.3.0](https://github.com/Open-Wine-Components/umu-launcher/releases/tag/1.3.0)
+    - Steam runtime sniper 3.0.20251110.180943 to [3.0.20260218.209091](https://gitlab.steamos.cloud/steamrt/steamrt/-/wikis/Sniper-release-notes#steam-linux-runtime-30-sniper-depot-3020260218209091-steampipe-build-id--22023831)
+    - GE-Proton 10-25 to [10-32](https://github.com/GloriousEggroll/proton-ge-custom/releases/tag/GE-Proton10-32)
+    - compressed using LZMA as opposed to LZ4HC, to save disk space (this may be at the expense of increased loading times, however)
 
 ## Runtime Downloader
 As of Kazeta+ 1.41, users can download runtimes through the BIOS in the Extras menu. This will save runtimes in `/usr/share/kazeta/runtimes/` on the internal drive.
